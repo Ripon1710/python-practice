@@ -5,7 +5,7 @@ while True:
     try:
         guess_number = int(input("Guess a number (1-20): "))
         if correct_number == guess_number:
-            print("Correct! you got it in", count, "tries." )
+            print("Correct! you got it in", count, "tries. Well done!" )
             break
     
         elif correct_number > guess_number:
