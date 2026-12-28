@@ -1,0 +1,5 @@
+name  = input("Name? ")
+city = input("Where? ")
+print(name + " lives in " + city)
+print(name.upper())
+print("Letters: " + str(len(city)))
