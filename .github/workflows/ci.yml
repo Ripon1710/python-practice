@@ -3,6 +3,13 @@ name: Python3.14 check
 on: [push]
 
 jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build dockerapp image
+        run: docker build -t myapi ./dockerapp
+
   check:
     runs-on: ubuntu-latest
     steps:
