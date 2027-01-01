@@ -1,0 +1,14 @@
+name: Python3.14 check
+
+on: [push]
+
+jobs:
+  check:
+    runs-on: unbuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Check syntax of all Python files
+        run: python -m compileall .
