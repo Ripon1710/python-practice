@@ -6,6 +6,8 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_core.documents import Document
 
 load_dotenv()
 
@@ -20,6 +22,7 @@ prompt = ChatPromptTemplate.from_messages([
 ])
 
 chain = prompt | llm | StrOutputParser()
+splitter = RecursiveCharacterTextSplitter(chunk_size=400, chunk_overlap=50)
 
 app = FastAPI()
 
@@ -37,3 +40,12 @@ def ask(data: dict):
     context ="\n".join(parts)
     answer = chain.invoke({"context": context, "question": question})
     return {"question": question, "answer": answer}
+
+@app.post("/documents")
+def add_document(data: dict):
+    text = data["text"]
+    doc = Document(page_content=text)
+    chunks = splitter.split_documents([doc])
+    store.add_documents(chunks)
+    store.save_local("cafe_faiss")
+    return {"message": "Document added", "chunks": len(chunks)}
