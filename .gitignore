@@ -5,3 +5,4 @@ pg*.py
 .env
 memory.json
 my_faiss/
+doc-qa/cafe_faiss/
