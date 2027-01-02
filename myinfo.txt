@@ -1,0 +1,13 @@
+Ripon lives in Kobe, Japan. He is a student at Kobe Denshi, studying IT in the software course. His school is in Kobe and he lives near Kasuganomichi station with five housemates.
+
+Ripon works part-time at Yamato. His shift is from 5 to 8 in the morning. He is also looking for a night shift job at a convenience store in Kobe.
+
+Ripon's younger brother is 8 years old. He lives in Bangladesh with their parents. Ripon wants to buy him a bicycle. The Duranta Avenger Premier bicycle costs 6772 taka on Othoba.
+
+Rafsa is Ripon's girlfriend. Her birthday is on 24 January. Ripon plans to marry her in 2027 and return to Bangladesh in the future.
+
+Ripon's shop sells four items. Coffee costs 150 yen. Tea costs 120 yen. Biryani costs 800 yen. Ramen costs 900 yen.
+
+Ripon built a program called Kobe Job Scraper. It collects night shift jobs from Baitoru and saves them in a PostgreSQL database. It found 30 jobs in Kobe.
+
+Ripon is learning Python, LangChain and AI. His goal is to become an AI expert and work for a software company. He studies at least two hours every day.

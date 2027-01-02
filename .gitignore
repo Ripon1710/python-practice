@@ -4,3 +4,4 @@ __pycache__/
 pg*.py
 .env
 memory.json
+my_faiss/

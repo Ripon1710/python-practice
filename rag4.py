@@ -1,0 +1,30 @@
+import os
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+load_dotenv()
+
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+store = FAISS.load_local("my_faiss", embeddings, allow_dangerous_deserialization=True)
+
+question = "How much does biryani cost in Ripon's shop?"
+found = store.similarity_search(question, k=2)
+
+parts = []
+for doc in found:
+    parts.append(doc.page_content)
+context = "\n".join(parts)
+
+llm = ChatGroq(model="openai/gpt-oss-120b")
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "Answer only from the context. If the answer is not in context, say: I don't know."),
+    ("human", "context:\n{context}\n\nQuestion: {question}"),
+])
+
+chain = prompt | llm | StrOutputParser()
+print(chain.invoke({"context": context, "question": question}))
